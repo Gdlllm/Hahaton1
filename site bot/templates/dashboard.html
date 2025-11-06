@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Astana Transport Complaints</title>
+</head>
+<body>
+  <h2>Самые проблемные маршруты</h2>
+  <canvas id="routes"></canvas>
+  <h2>Распределение по приоритетам</h2>
+  <canvas id="prio"></canvas>
+  <h2>Частота аспектов</h2>
+  <canvas id="aspects"></canvas>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+  async function load(){
+    const data = await fetch('/api/agg').then(r=>r.json());
+    new Chart(document.getElementById('routes'), {
+      type: 'bar',
+      data: {labels: data.routes_top.map(x=>x.route), datasets: [{label:'Жалобы', data: data.routes_top.map(x=>x.count)}]}
+    });
+    new Chart(document.getElementById('prio'), {
+      type: 'pie',
+      data: {labels: data.priority_distribution.map(x=>x.priority), datasets: [{data: data.priority_distribution.map(x=>x.count)}]}
+    });
+    new Chart(document.getElementById('aspects'), {
+      type: 'bar',
+      data: {labels: data.aspect_frequency.map(x=>x.aspect), datasets: [{label:'Частота', data: data.aspect_frequency.map(x=>x.count)}]}
+    });
+  }
+  load();
+  </script>
+</body>
+</html>

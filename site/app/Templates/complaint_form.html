@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Шағым жіберу</h1>
+
+<form id="complaint-form"
+      hx-post="/api/complaints"
+      hx-trigger="submit"
+      hx-target="#result"
+      hx-swap="innerHTML">
+  <textarea name="text" rows="6" style="width:100%" placeholder="Шағым мәтінін жазыңыз" required></textarea>
+  <div style="margin-top:8px">
+    <button type="submit">Жіберу</button>
+  </div>
+</form>
+
+<div id="result" style="margin-top:12px"></div>
+{% endblock %}

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title or "Transport Agent" }}</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <nav>
+    <a href="/">Форма</a> |
+    <a href="/list">Список</a> |
+    <a href="/dashboard">Дашборд</a>
+  </nav>
+
+  <main style="margin-top:20px;">
+    {% block content %}{% endblock %}
+  </main>
+
+  <script src="/static/app.js"></script>
+  <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+</body>
+</html>
